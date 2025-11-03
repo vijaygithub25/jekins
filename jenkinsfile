@@ -1,17 +1,37 @@
 pipeline {
     agent any
-
     stages {
-        stage('Build') {
+        stage('Checkout') {
             steps {
-                echo 'Build is in process'
+                git 'https://github.com/vijaygithub25/jekins.git'
             }
         }
-
+        stage('Build') {
+            steps {
+                // e.g., compile the Java files
+                sh 'javac jenkins.java another.java'
+            }
+        }
         stage('Test') {
             steps {
-                echo 'Tests are running'
+                // if you have tests
+                echo 'No tests defined yet'
+            }
+        }
+        stage('Package') {
+            steps {
+                // for Java: maybe jar the .class files
+                sh 'jar cf app.jar *.class'
             }
         }
     }
+    post {
+        success {
+            echo 'Build succeeded!'
+        }
+        failure {
+            echo 'Build failed!'
+        }
+    }
 }
+
